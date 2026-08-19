@@ -1,6 +1,6 @@
 import type { ColorSystemOptions } from '@mui/material/styles';
 
-import { california, kepple, neonBlue, nevada, redOrange, shakespeare, stormGrey } from './colors';
+import { california, kepple, nevada, redOrange, shakespeare, stormGrey } from './colors';
 import type { ColorScheme } from './types';
 
 export const colorSchemes = {
@@ -35,10 +35,9 @@ export const colorSchemes = {
       },
       neutral: { ...nevada },
       primary: {
-        ...neonBlue,
-        light: neonBlue[300],
-        main: neonBlue[400],
-        dark: neonBlue[500],
+        light: nevada[300],
+        main: nevada[100],
+        dark: nevada[50],
         contrastText: 'var(--mui-palette-common-black)',
       },
       secondary: {
@@ -102,10 +101,9 @@ export const colorSchemes = {
       },
       neutral: { ...stormGrey },
       primary: {
-        ...neonBlue,
-        light: neonBlue[400],
-        main: neonBlue[500],
-        dark: neonBlue[600],
+        light: nevada[700],
+        main: '#000000',
+        dark: nevada[950],
         contrastText: 'var(--mui-palette-common-white)',
       },
       secondary: {

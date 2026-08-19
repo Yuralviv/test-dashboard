@@ -2,10 +2,10 @@ import type { NavItemConfig } from '@/types/nav';
 import { paths } from '@/paths';
 
 export const navItems = [
-  { key: 'overview', title: 'Overview', href: paths.dashboard.overview, icon: 'chart-pie' },
   { key: 'customers', title: 'Customers', href: paths.dashboard.customers, icon: 'users' },
-  { key: 'integrations', title: 'Integrations', href: paths.dashboard.integrations, icon: 'plugs-connected' },
+  { key: 'devices', title: 'Devices', href: paths.dashboard.devices, icon: 'devices' },
+  { key: 'updates', title: 'Updates', href: paths.dashboard.updates, icon: 'updates' },
+  { key: 'maps', title: 'Maps', href: paths.dashboard.maps, icon: 'maps' },
+  { key: 'managers', title: 'Managers', href: paths.dashboard.managers, icon: 'managers' },
   { key: 'settings', title: 'Settings', href: paths.dashboard.settings, icon: 'gear-six' },
-  { key: 'account', title: 'Account', href: paths.dashboard.account, icon: 'user' },
-  { key: 'error', title: 'Error', href: paths.errors.notFound, icon: 'x-square' },
 ] satisfies NavItemConfig[];

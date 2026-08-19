@@ -1,0 +1,77 @@
+'use client';
+
+import * as React from 'react';
+import Alert from '@mui/material/Alert';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+
+import { ManagersFilters } from '@/components/dashboard/manager/managers-filters';
+import { ManagersTable } from '@/components/dashboard/manager/managers-table';
+import { useAdmins } from '@/hooks/queries/use-admins';
+import { filterAdmins } from '@/lib/admin-filters';
+import { paginateDevices } from '@/lib/device-filters';
+import { useManagersStore } from '@/stores/managers-store';
+
+export function ManagersPageContent(): React.JSX.Element {
+  const { data: admins = [], isLoading, isError, error, refetch, isFetching } = useAdmins();
+  const search = useManagersStore((state) => state.search);
+  const page = useManagersStore((state) => state.page);
+  const rowsPerPage = useManagersStore((state) => state.rowsPerPage);
+  const setPage = useManagersStore((state) => state.setPage);
+  const setRowsPerPage = useManagersStore((state) => state.setRowsPerPage);
+
+  const filteredAdmins = React.useMemo(() => filterAdmins(admins, search), [admins, search]);
+  const paginatedAdmins = React.useMemo(
+    () => paginateDevices(filteredAdmins, page, rowsPerPage),
+    [filteredAdmins, page, rowsPerPage]
+  );
+
+  if (isLoading) {
+    return (
+      <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  if (isError) {
+    return (
+      <Alert
+        action={
+          <Button color="inherit" onClick={() => refetch()} size="small">
+            Retry
+          </Button>
+        }
+        severity="error"
+      >
+        {error instanceof Error ? error.message : 'Failed to load managers'}
+      </Alert>
+    );
+  }
+
+  return (
+    <Stack spacing={3}>
+      <Stack direction="row" spacing={3} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+        <Stack spacing={1}>
+          <Typography variant="h4">Managers</Typography>
+          <Typography color="text.secondary" variant="body2">
+            {filteredAdmins.length} staff member{filteredAdmins.length === 1 ? '' : 's'}
+            {isFetching ? ' · Updating…' : null}
+          </Typography>
+        </Stack>
+      </Stack>
+      <ManagersFilters />
+      <ManagersTable
+        count={filteredAdmins.length}
+        onPageChange={setPage}
+        onRowsPerPageChange={setRowsPerPage}
+        page={page}
+        rows={paginatedAdmins}
+        rowsPerPage={rowsPerPage}
+      />
+    </Stack>
+  );
+}

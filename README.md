@@ -43,6 +43,14 @@ to save more time and design efforts :)
 - Start the server: `npm run dev` or `yarn dev`
 - Open browser: `http://localhost:3000`
 
+## Project structure (detailed)
+
+For a full navigation guide (routes, layouts, where to find auth/theme/components), see **[PROJECT_STRUCTURE.md](./PROJECT_STRUCTURE.md)**.
+
+For TanStack Query + Zustand (devices API template), see **[DATA_LAYER_GUIDE.md](./DATA_LAYER_GUIDE.md)**.
+
+For NestJS auth module (access JWT + refresh cookie), see **[AUTH_NEST.md](./AUTH_NEST.md)**.
+
 ## File Structure
 
 Within the download you'll find the following directories and files:
