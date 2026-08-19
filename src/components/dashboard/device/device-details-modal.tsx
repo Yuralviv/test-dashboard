@@ -14,16 +14,14 @@ import Typography from '@mui/material/Typography';
 import { XIcon } from '@phosphor-icons/react/dist/ssr/X';
 import dayjs from 'dayjs';
 
-import {
-  formatOptionalPercent,
-} from '@/lib/device-formatters';
+import { formatOptionalPercent, formatOptionalString } from '@/lib/device-formatters';
 import { hasValidGeo } from '@/lib/device-geo';
 import type { Device } from '@/types/device';
 
 const DeviceLocationMap = dynamic(
   async () => {
-    const module = await import('@/components/dashboard/device/device-location-map');
-    return module.DeviceLocationMap;
+    const locationMapModule = await import('@/components/dashboard/device/device-location-map');
+    return locationMapModule.DeviceLocationMap;
   },
   {
     ssr: false,
@@ -64,8 +62,8 @@ export function DeviceDetailsModal({ device, onClose, open }: DeviceDetailsModal
             <DetailItem label="IMEI" value={device.imei} />
             <DetailItem label="Model" value={device.deviceModel} />
             <DetailItem label="Battery type" value={device.batteryType} />
-            <DetailItem label="Build Vesrion" value={device?.firmwareVersion} />
-            <DetailItem label="OS" value={device?.os} />
+            <DetailItem label="Build version" value={formatOptionalString(device.firmwareVersion)} />
+            <DetailItem label="OS" value={formatOptionalString(device.os)} />
             <DetailItem label="Battery level" value={formatOptionalPercent(device.batteryState?.level)} />
             <DetailItem label="Registered at" value={dayjs(device.createdAt).format('MMM D, YYYY HH:mm')} />
             <DetailItem label="Last updated at" value={dayjs(device.updatedAt).format('MMM D, YYYY HH:mm')} />

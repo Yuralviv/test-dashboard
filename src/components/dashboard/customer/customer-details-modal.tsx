@@ -162,7 +162,7 @@ function QuickContactRow({ customer }: QuickContactRowProps): React.JSX.Element 
       {customer.phoneNumber ? (
         <Stack alignItems="center" direction="row" spacing={1}>
           <PhoneIcon fontSize="var(--icon-fontSize-md)" />
-          <Link href={`tel:${customer.phoneNumber.replace(/\s/g, '')}`} underline="hover" variant="body2">
+          <Link href={`tel:${customer.phoneNumber.replaceAll(' ', '')}`} underline="hover" variant="body2">
             {customer.phoneNumber}
           </Link>
         </Stack>

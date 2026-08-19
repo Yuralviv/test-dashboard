@@ -54,14 +54,14 @@ export function CustomersPageContent(): React.JSX.Element {
         return [];
       }
 
-      return searchQuery.data.data.map(mapSearchResultToUi);
+      return searchQuery.data.data.map((item) => mapSearchResultToUi(item));
     }
 
     if (!listQuery.data) {
       return [];
     }
 
-    return listQuery.data.data.map(mapListCustomerToResult);
+    return listQuery.data.data.map((item) => mapListCustomerToResult(item));
   }, [isSearching, listQuery.data, searchQuery.data]);
 
   React.useEffect(() => {
