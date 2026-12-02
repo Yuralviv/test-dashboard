@@ -4,16 +4,9 @@ import 'leaflet/dist/leaflet.css';
 
 import * as React from 'react';
 import Box from '@mui/material/Box';
-import L from 'leaflet';
 import { MapContainer, Marker, TileLayer } from 'react-leaflet';
 
-const markerIcon = L.icon({
-  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-});
+import { leafletMarkerIcon } from '@/lib/leaflet-marker-icon';
 
 export interface DeviceLocationMapProps {
   lat: number;
@@ -24,7 +17,7 @@ export function DeviceLocationMap({ lat, lng }: DeviceLocationMapProps): React.J
   return (
     <Box
       sx={{
-        height: 280,
+        height: 400,
         width: '100%',
         '& .leaflet-container': {
           borderRadius: 1,
@@ -33,12 +26,12 @@ export function DeviceLocationMap({ lat, lng }: DeviceLocationMapProps): React.J
         },
       }}
     >
-      <MapContainer center={[lat, lng]} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }} zoom={15}>
+      <MapContainer center={[lat, lng]} scrollWheelZoom style={{ height: '100%', width: '100%' }} zoom={15}>
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.esri.com/">Esri</a>, World Street Map contributors'
+          url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
         />
-        <Marker icon={markerIcon} position={[lat, lng]} />
+        <Marker icon={leafletMarkerIcon} position={[lat, lng]} />
       </MapContainer>
     </Box>
   );

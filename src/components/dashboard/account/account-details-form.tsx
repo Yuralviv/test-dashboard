@@ -12,7 +12,11 @@ import Grid from '@mui/material/Grid';
 import InputLabel from '@mui/material/InputLabel';
 import OutlinedInput from '@mui/material/OutlinedInput';
 
+import { useUser } from '@/hooks/use-user';
+
 export function AccountDetailsForm(): React.JSX.Element {
+  const { user } = useUser();
+
   return (
     <form
       onSubmit={(event) => {
@@ -32,7 +36,12 @@ export function AccountDetailsForm(): React.JSX.Element {
             >
               <FormControl fullWidth required>
                 <InputLabel>First name</InputLabel>
-                <OutlinedInput defaultValue="Sofia" label="First name" name="firstName" />
+                <OutlinedInput
+                  label="First name"
+                  name="firstName"
+                  readOnly
+                  value={user?.firstName ?? ''}
+                />
               </FormControl>
             </Grid>
             <Grid
@@ -43,7 +52,12 @@ export function AccountDetailsForm(): React.JSX.Element {
             >
               <FormControl fullWidth required>
                 <InputLabel>Last name</InputLabel>
-                <OutlinedInput defaultValue="Rivers" label="Last name" name="lastName" />
+                <OutlinedInput
+                  label="Last name"
+                  name="lastName"
+                  readOnly
+                  value={user?.lastName ?? ''}
+                />
               </FormControl>
             </Grid>
             <Grid
@@ -54,7 +68,12 @@ export function AccountDetailsForm(): React.JSX.Element {
             >
               <FormControl fullWidth required>
                 <InputLabel>Email address</InputLabel>
-                <OutlinedInput defaultValue="sofia@devias.io" label="Email address" name="email" />
+                <OutlinedInput
+                  label="Email address"
+                  name="email"
+                  readOnly
+                  value={user?.email ?? ''}
+                />
               </FormControl>
             </Grid>
             <Grid

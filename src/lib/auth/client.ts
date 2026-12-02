@@ -36,6 +36,8 @@ function mapUser(user: CrmUserProfile): User {
   return {
     id: user.id,
     name: `${user.firstName} ${user.lastName}`.trim(),
+    firstName: user.firstName,
+    lastName: user.lastName,
     email: user.email,
     role: user.role,
   };

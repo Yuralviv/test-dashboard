@@ -31,3 +31,8 @@ html {
 body {
   height: 100%;
 }
+
+.leaflet-div-icon.mc-map-marker {
+  background: transparent;
+  border: none;
+}
