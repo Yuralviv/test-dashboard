@@ -80,6 +80,7 @@ export function DevicesPageContent(): React.JSX.Element {
         onClose={() => {
           setSelectedDevice(null);
         }}
+        onDeviceUpdated={setSelectedDevice}
         open={selectedDevice !== null}
       />
     </Stack>

@@ -6,23 +6,31 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
 
+import { DeviceBatteryTypeToggle } from '@/components/dashboard/device/device-battery-type-toggle';
+import { DeviceStolenToggle } from '@/components/dashboard/device/device-stolen-toggle';
 import { formatOptionalPercent, formatOptionalString } from '@/lib/device-formatters';
 import type { Device } from '@/types/device';
 
 export interface DeviceInfoDetailsProps {
   device: Device;
+  onDeviceUpdated?: (device: Device) => void;
 }
 
-export function DeviceInfoDetails({ device }: DeviceInfoDetailsProps): React.JSX.Element {
+export function DeviceInfoDetails({ device, onDeviceUpdated }: DeviceInfoDetailsProps): React.JSX.Element {
   return (
     <Grid container spacing={2}>
       <DetailItem label="ICCID" value={device.iccid} />
       <DetailItem label="IMEI" value={device.imei} />
       <DetailItem label="Model" value={device.deviceModel} />
-      <DetailItem label="Battery type" value={device.batteryType} />
+      <Grid size={{ md: 6, xs: 12 }}>
+        <DeviceBatteryTypeToggle device={device} onUpdated={onDeviceUpdated} />
+      </Grid>
       <DetailItem label="Build version" value={formatOptionalString(device.firmwareVersion)} />
       <DetailItem label="OS" value={formatOptionalString(device.os)} />
       <DetailItem label="Battery level" value={formatOptionalPercent(device.batteryState?.level)} />
+      <Grid size={{ md: 6, xs: 12 }}>
+        <DeviceStolenToggle device={device} onUpdated={onDeviceUpdated} />
+      </Grid>
       <DetailItem label="Registered at" value={dayjs(device.createdAt).format('MMM D, YYYY HH:mm')} />
       <DetailItem label="Last updated at" value={dayjs(device.updatedAt).format('MMM D, YYYY HH:mm')} />
     </Grid>

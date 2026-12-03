@@ -10,18 +10,27 @@ export interface DeviceBatteryState {
 
 export type DeviceOs = 'ANDROID' | 'LINUX';
 
+export type DeviceBatteryType = '26' | '28';
+
 export interface Device {
   id: number;
   iccid: string;
   imei: string;
   deviceModel: string;
   batteryType: string;
+  pendingBatteryType?: DeviceBatteryType | null;
+  isStolen?: boolean;
   os?: DeviceOs;
   firmwareVersion?: string;
   geo: DeviceGeo;
   batteryState: DeviceBatteryState;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface DeviceStolenStatus {
+  imei: string;
+  isStolen: boolean;
 }
 
 export interface DeviceListResponse {

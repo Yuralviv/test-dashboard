@@ -30,6 +30,7 @@ const DeviceLocationMap = dynamic(
 export interface DeviceDetailsModalProps {
   device: Device | null;
   onClose: () => void;
+  onDeviceUpdated?: (device: Device) => void;
   open: boolean;
   showLocation?: boolean;
 }
@@ -37,6 +38,7 @@ export interface DeviceDetailsModalProps {
 export function DeviceDetailsModal({
   device,
   onClose,
+  onDeviceUpdated,
   open,
   showLocation = true,
 }: DeviceDetailsModalProps): React.JSX.Element {
@@ -61,7 +63,7 @@ export function DeviceDetailsModal({
       </DialogTitle>
       <DialogContent dividers>
         <Stack spacing={3}>
-          <DeviceInfoDetails device={device} />
+          <DeviceInfoDetails device={device} onDeviceUpdated={onDeviceUpdated} />
 
           {showLocation ? (
             <>
