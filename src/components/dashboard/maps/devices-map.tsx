@@ -7,7 +7,7 @@ import Box from '@mui/material/Box';
 import L from 'leaflet';
 import { MapContainer, Marker, TileLayer, useMap } from 'react-leaflet';
 
-import { DASHBOARD_MAP_HEIGHT_PX } from '@/components/dashboard/maps/map-constants';
+import { DASHBOARD_MAP_HEIGHT_PX, MAP_BASE_LAYERS, type MapBaseLayer } from '@/components/dashboard/maps/map-constants';
 import { getDeviceMarkerIcon } from '@/lib/leaflet-colored-markers';
 import type { Device } from '@/types/device';
 
@@ -15,6 +15,7 @@ const DEFAULT_CENTER: [number, number] = [51.5074, -0.1278];
 const DEFAULT_ZOOM = 6;
 
 export interface DevicesMapProps {
+  baseLayer: MapBaseLayer;
   devices: Device[];
   onDeviceSelect: (device: Device) => void;
   selectedDeviceId?: number | null;
@@ -52,7 +53,13 @@ function FitMapToDevices({ devices }: { devices: Device[] }): null {
   return null;
 }
 
-export function DevicesMap({ devices, onDeviceSelect, selectedDeviceId }: DevicesMapProps): React.JSX.Element {
+export function DevicesMap({
+  baseLayer,
+  devices,
+  onDeviceSelect,
+  selectedDeviceId,
+}: DevicesMapProps): React.JSX.Element {
+  const layer = MAP_BASE_LAYERS[baseLayer];
   const initialCenter = devices[0] ? ([devices[0].geo.lat, devices[0].geo.lng] as [number, number]) : DEFAULT_CENTER;
 
   return (
@@ -69,10 +76,7 @@ export function DevicesMap({ devices, onDeviceSelect, selectedDeviceId }: Device
       }}
     >
       <MapContainer center={initialCenter} scrollWheelZoom style={{ height: '100%', width: '100%' }} zoom={DEFAULT_ZOOM}>
-        <TileLayer
-          attribution='&copy; <a href="https://www.esri.com/">Esri</a>, World Street Map contributors'
-          url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
-        />
+        <TileLayer attribution={layer.attribution} key={baseLayer} url={layer.url} />
         <MapInvalidateSize />
         <FitMapToDevices devices={devices} />
         {devices.map((device) => {

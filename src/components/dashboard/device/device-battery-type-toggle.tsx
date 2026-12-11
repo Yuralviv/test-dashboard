@@ -8,7 +8,7 @@ import Switch from '@mui/material/Switch';
 import Typography from '@mui/material/Typography';
 
 import { useUpdateDeviceBatteryType } from '@/hooks/queries/use-update-device-battery-type';
-import { formatBatteryType, isDeviceBatteryType } from '@/lib/device-formatters';
+import { formatBatteryType, normalizeDeviceBatteryType } from '@/lib/device-formatters';
 import type { Device, DeviceBatteryType } from '@/types/device';
 
 export interface DeviceBatteryTypeToggleProps {
@@ -16,26 +16,27 @@ export interface DeviceBatteryTypeToggleProps {
   onUpdated?: (device: Device) => void;
 }
 
-function resolveEffectiveBatteryType(device: Device): DeviceBatteryType {
-  if (isDeviceBatteryType(device.pendingBatteryType)) {
-    return device.pendingBatteryType;
-  }
-
-  if (isDeviceBatteryType(device.batteryType)) {
-    return device.batteryType;
-  }
-
-  return '26';
-}
-
 export function DeviceBatteryTypeToggle({
   device,
   onUpdated,
 }: DeviceBatteryTypeToggleProps): React.JSX.Element {
   const { mutate, isPending, error, reset } = useUpdateDeviceBatteryType();
-  const effectiveType = resolveEffectiveBatteryType(device);
-  const hasPendingChange =
-    isDeviceBatteryType(device.pendingBatteryType) && device.pendingBatteryType !== device.batteryType;
+  const deviceType = normalizeDeviceBatteryType(device.batteryType) ?? '26';
+  const pendingType = normalizeDeviceBatteryType(device.pendingBatteryType);
+  const [requestedType, setRequestedType] = React.useState<DeviceBatteryType | null>(null);
+
+  React.useEffect(() => {
+    setRequestedType(null);
+  }, [device.imei]);
+
+  React.useEffect(() => {
+    if (requestedType && deviceType === requestedType) {
+      setRequestedType(null);
+    }
+  }, [deviceType, requestedType]);
+
+  const effectiveType = requestedType ?? deviceType;
+  const hasPendingChange = pendingType !== null && pendingType !== deviceType;
 
   const handleToggle = (checked: boolean): void => {
     const nextType: DeviceBatteryType = checked ? '28' : '26';
@@ -45,11 +46,15 @@ export function DeviceBatteryTypeToggle({
     }
 
     reset();
+    setRequestedType(nextType);
     mutate(
       { imei: device.imei, batteryType: nextType },
       {
         onSuccess: (updatedDevice) => {
           onUpdated?.(updatedDevice);
+        },
+        onError: () => {
+          setRequestedType(null);
         },
       }
     );
@@ -78,8 +83,8 @@ export function DeviceBatteryTypeToggle({
         {isPending ? <CircularProgress size={16} /> : null}
       </Stack>
       <Typography color="text.secondary" variant="caption">
-        Current: {formatBatteryType(device.batteryType)}
-        {hasPendingChange ? ` · Pending: ${formatBatteryType(device.pendingBatteryType)}` : null}
+        Device: {formatBatteryType(device.batteryType)}
+        {hasPendingChange ? ` · Pending: ${formatBatteryType(pendingType)}` : null}
       </Typography>
       {error ? (
         <Alert severity="error" sx={{ py: 0 }}>

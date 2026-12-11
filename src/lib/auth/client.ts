@@ -53,17 +53,6 @@ function unwrapUserProfile(payload: unknown): CrmUserProfile {
   return unwrapped as CrmUserProfile;
 }
 
-export interface SignUpParams {
-  firstName: string;
-  lastName: string;
-  email: string;
-  password: string;
-}
-
-export interface SignInWithOAuthParams {
-  provider: 'google' | 'discord';
-}
-
 export interface SignInWithPasswordParams {
   email: string;
   password: string;
@@ -74,14 +63,6 @@ export interface ResetPasswordParams {
 }
 
 class AuthClient {
-  async signUp(_: SignUpParams): Promise<{ error?: string }> {
-    return { error: 'Registration is available for admins only' };
-  }
-
-  async signInWithOAuth(_: SignInWithOAuthParams): Promise<{ error?: string }> {
-    return { error: 'Social authentication not implemented' };
-  }
-
   async signInWithPassword(params: SignInWithPasswordParams): Promise<{ error?: string }> {
     try {
       const { data } = await axiosClient.post('/auth/login', params);
@@ -96,10 +77,6 @@ class AuthClient {
     } catch (error) {
       return { error: getErrorMessage(error) };
     }
-  }
-
-  async resetPassword(_: ResetPasswordParams): Promise<{ error?: string }> {
-    return { error: 'Password reset not implemented' };
   }
 
   async updatePassword(_: ResetPasswordParams): Promise<{ error?: string }> {

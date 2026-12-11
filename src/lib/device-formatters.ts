@@ -4,16 +4,40 @@ export function formatOptionalString(value: string | undefined): string {
   return value ?? '—';
 }
 
-export function isDeviceBatteryType(value: string | null | undefined): value is DeviceBatteryType {
-  return value === '26' || value === '28';
+export function normalizeDeviceBatteryType(value: unknown): DeviceBatteryType | null {
+  if (value == null || value === '') {
+    return null;
+  }
+
+  const normalized = String(value).trim().replace(/v$/i, '');
+
+  if (normalized === '26') {
+    return '26';
+  }
+
+  if (normalized === '28') {
+    return '28';
+  }
+
+  return null;
 }
 
-export function formatBatteryType(value: string | null | undefined): string {
-  if (!value) {
+export function isDeviceBatteryType(value: unknown): value is DeviceBatteryType {
+  return normalizeDeviceBatteryType(value) !== null;
+}
+
+export function formatBatteryType(value: unknown): string {
+  const normalized = normalizeDeviceBatteryType(value);
+
+  if (normalized) {
+    return `${normalized}V`;
+  }
+
+  if (value == null || value === '') {
     return '—';
   }
 
-  return isDeviceBatteryType(value) ? `${value}V` : value;
+  return String(value);
 }
 
 export function formatOptionalPercent(value: number | undefined): string {

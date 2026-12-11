@@ -44,14 +44,11 @@ export function CustomerDetailsModal({
     <Dialog fullWidth maxWidth="sm" onClose={onClose} open={open}>
       <DialogTitle sx={{ alignItems: 'flex-start', display: 'flex', justifyContent: 'space-between', pb: 2, pr: 1 }}>
         <Stack direction="row" spacing={2} sx={{ alignItems: 'center', minWidth: 0 }}>
-          <Avatar sx={{ bgcolor: 'primary.main', height: 56, width: 56 }}>{initials}</Avatar>
+          {/* <Avatar sx={{ bgcolor: 'primary.main', height: 56, width: 56 }}>{initials}</Avatar> */}
           <Stack spacing={0.75} sx={{ minWidth: 0 }}>
-            <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
-              <Typography noWrap variant="h6">
-                {customerName}
-              </Typography>
-              <Chip color="info" label="Mock profile" size="small" variant="outlined" />
-            </Stack>
+            <Typography noWrap variant="h6">
+              {customerName}
+            </Typography>
             <Typography color="text.secondary" noWrap variant="body2">
               {customer.email}
             </Typography>
@@ -79,43 +76,28 @@ export function CustomerDetailsModal({
               <DetailItem label="First name" value={customer.firstName} />
               <DetailItem label="Last name" value={customer.lastName} />
               <DetailItem label="Email" value={customer.email} />
-              <DetailItem label="Phone number" value={customer.phoneNumber} />
+              {customer.phoneNumber ? <DetailItem label="Phone number" value={customer.phoneNumber} /> : null}
             </Grid>
           </Section>
 
-          <Divider />
-
-          <Section title="Address">
-            <Grid container spacing={2}>
-              <DetailItem label="Address" value={customer.address} />
-              <DetailItem label="Address 2" value={customer.address2} />
-              <DetailItem label="City" value={customer.city} />
-              <DetailItem label="Postal code" value={customer.postalCode} />
-              <DetailItem label="State name" value={customer.stateName} />
-              <DetailItem label="State ID" value={customer.id_state} />
-              <DetailItem label="Country name" value={customer.countryName} />
-              <DetailItem label="Country short" value={customer.countryShort} />
-              <DetailItem label="Country ID" value={customer.id_country} />
-            </Grid>
-
-            {addressLines ? (
-              <Box
-                sx={{
-                  bgcolor: 'var(--mui-palette-action-hover)',
-                  borderRadius: 1,
-                  mt: 0.5,
-                  p: 2,
-                }}
-              >
-                <Typography color="text.secondary" gutterBottom variant="caption">
-                  Formatted address
-                </Typography>
-                <Typography sx={{ whiteSpace: 'pre-line' }} variant="body2">
-                  {addressLines}
-                </Typography>
-              </Box>
-            ) : null}
-          </Section>
+          {addressLines ? (
+            <>
+              <Divider />
+              <Section title="Address">
+                <Box
+                  sx={{
+                    bgcolor: 'var(--mui-palette-action-hover)',
+                    borderRadius: 1,
+                    p: 2,
+                  }}
+                >
+                  <Typography sx={{ whiteSpace: 'pre-line' }} variant="body2">
+                    {addressLines}
+                  </Typography>
+                </Box>
+              </Section>
+            </>
+          ) : null}
 
           <Divider />
 
