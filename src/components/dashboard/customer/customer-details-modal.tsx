@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Dialog from '@mui/material/Dialog';
@@ -37,14 +36,12 @@ export function CustomerDetailsModal({
   }
 
   const customerName = `${customer.firstName} ${customer.lastName}`;
-  const initials = `${customer.firstName.charAt(0)}${customer.lastName.charAt(0)}`.toUpperCase();
   const addressLines = formatAddress(customer);
 
   return (
     <Dialog fullWidth maxWidth="sm" onClose={onClose} open={open}>
       <DialogTitle sx={{ alignItems: 'flex-start', display: 'flex', justifyContent: 'space-between', pb: 2, pr: 1 }}>
         <Stack direction="row" spacing={2} sx={{ alignItems: 'center', minWidth: 0 }}>
-          {/* <Avatar sx={{ bgcolor: 'primary.main', height: 56, width: 56 }}>{initials}</Avatar> */}
           <Stack spacing={0.75} sx={{ minWidth: 0 }}>
             <Typography noWrap variant="h6">
               {customerName}
