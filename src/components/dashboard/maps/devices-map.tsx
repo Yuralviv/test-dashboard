@@ -18,7 +18,7 @@ const DEFAULT_ZOOM = 6;
 export interface DevicesMapProps {
   baseLayer: MapBaseLayer;
   devices: Device[];
-  onDeviceSelect: (device: Device) => void;
+  onDeviceSelect?: (device: Device) => void;
   selectedDeviceId?: number | null;
 }
 
@@ -105,18 +105,20 @@ export function DevicesMap({
           const dimmed = selectedDeviceId != null && !isSelected;
           const color = getMarkerColorForDevice(device.id);
           const positions = toLatLngPositions(points);
+          const selectDevice = onDeviceSelect
+            ? () => {
+                onDeviceSelect(device);
+              }
+            : undefined;
 
           return (
             <React.Fragment key={device.id}>
               {positions.length > 1 ? (
                 <Polyline
-                  eventHandlers={{
-                    click: () => {
-                      onDeviceSelect(device);
-                    },
-                  }}
+                  eventHandlers={selectDevice ? { click: selectDevice } : undefined}
                   pathOptions={{
                     color,
+                    interactive: Boolean(selectDevice),
                     opacity: dimmed ? 0.3 : 0.9,
                     weight: isSelected ? 6 : 4,
                   }}
@@ -124,12 +126,9 @@ export function DevicesMap({
                 />
               ) : null}
               <Marker
-                eventHandlers={{
-                  click: () => {
-                    onDeviceSelect(device);
-                  },
-                }}
+                eventHandlers={selectDevice ? { click: selectDevice } : undefined}
                 icon={getDeviceMarkerIcon(device.id, isSelected)}
+                interactive={Boolean(selectDevice)}
                 opacity={dimmed ? 0.55 : 1}
                 position={[latest.lat, latest.lng]}
                 zIndexOffset={isSelected ? 1000 : 0}

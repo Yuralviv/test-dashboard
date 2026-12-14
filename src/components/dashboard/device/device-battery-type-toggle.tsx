@@ -8,7 +8,9 @@ import Switch from '@mui/material/Switch';
 import Typography from '@mui/material/Typography';
 
 import { useUpdateDeviceBatteryType } from '@/hooks/queries/use-update-device-battery-type';
+import { useUser } from '@/hooks/use-user';
 import { formatBatteryType, normalizeDeviceBatteryType } from '@/lib/device-formatters';
+import { isAdmin } from '@/lib/roles';
 import type { Device, DeviceBatteryType } from '@/types/device';
 
 export interface DeviceBatteryTypeToggleProps {
@@ -21,6 +23,8 @@ export function DeviceBatteryTypeToggle({
   onUpdated,
 }: DeviceBatteryTypeToggleProps): React.JSX.Element {
   const { mutate, isPending, error, reset } = useUpdateDeviceBatteryType();
+  const { user } = useUser();
+  const canEdit = isAdmin(user?.role);
   const deviceType = normalizeDeviceBatteryType(device.batteryType) ?? '26';
   const pendingType = normalizeDeviceBatteryType(device.pendingBatteryType);
   const [requestedType, setRequestedType] = React.useState<DeviceBatteryType | null>(null);
@@ -41,7 +45,7 @@ export function DeviceBatteryTypeToggle({
   const handleToggle = (checked: boolean): void => {
     const nextType: DeviceBatteryType = checked ? '28' : '26';
 
-    if (nextType === effectiveType) {
+    if (!canEdit || nextType === effectiveType) {
       return;
     }
 
@@ -71,7 +75,7 @@ export function DeviceBatteryTypeToggle({
         </Typography>
         <Switch
           checked={effectiveType === '28'}
-          disabled={isPending}
+          disabled={isPending || !canEdit}
           inputProps={{ 'aria-label': 'Toggle battery type between 26V and 28V' }}
           onChange={(event) => {
             handleToggle(event.target.checked);

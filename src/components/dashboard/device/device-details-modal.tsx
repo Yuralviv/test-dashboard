@@ -9,11 +9,16 @@ import DialogTitle from '@mui/material/DialogTitle';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { XIcon } from '@phosphor-icons/react/dist/ssr/X';
 
 import { DeviceInfoDetails } from '@/components/dashboard/device/device-info-details';
+import { MAP_BASE_LAYERS, type MapBaseLayer } from '@/components/dashboard/maps/map-constants';
+import { useUser } from '@/hooks/use-user';
 import { getValidGeoPoints } from '@/lib/device-geo';
+import { isAdmin } from '@/lib/roles';
 import type { Device } from '@/types/device';
 
 const DeviceLocationMap = dynamic(
@@ -42,6 +47,14 @@ export function DeviceDetailsModal({
   open,
   showLocation = true,
 }: DeviceDetailsModalProps): React.JSX.Element {
+  const { user } = useUser();
+  const canSwitchLayer = isAdmin(user?.role);
+  const [baseLayer, setBaseLayer] = React.useState<MapBaseLayer>('road');
+
+  React.useEffect(() => {
+    setBaseLayer('road');
+  }, [device?.id]);
+
   if (!device) {
     return <></>;
   }
@@ -70,9 +83,36 @@ export function DeviceDetailsModal({
             <>
               <Divider />
               <Stack spacing={1.5}>
-                <Typography variant="subtitle1">Location</Typography>
+                <Stack direction="row" spacing={2} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+                  <Typography variant="subtitle1">Location</Typography>
+                  {showMap && canSwitchLayer ? (
+                    <ToggleButtonGroup
+                      aria-label="Map style"
+                      exclusive
+                      onChange={(_event, value: MapBaseLayer | null) => {
+                        if (value !== null) {
+                          setBaseLayer(value);
+                        }
+                      }}
+                      size="small"
+                      value={baseLayer}
+                      sx={{
+                        '& .MuiToggleButton-root': {
+                          px: 2,
+                          textTransform: 'none',
+                        },
+                      }}
+                    >
+                      {(Object.keys(MAP_BASE_LAYERS) as MapBaseLayer[]).map((layer) => (
+                        <ToggleButton key={layer} value={layer}>
+                          {MAP_BASE_LAYERS[layer].label}
+                        </ToggleButton>
+                      ))}
+                    </ToggleButtonGroup>
+                  ) : null}
+                </Stack>
                 {showMap ? (
-                  <DeviceLocationMap deviceId={device.id} points={track} />
+                  <DeviceLocationMap baseLayer={baseLayer} deviceId={device.id} points={track} />
                 ) : (
                   <Typography color="text.secondary" variant="body2">
                     Location is not available for this device.

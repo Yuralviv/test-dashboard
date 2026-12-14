@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useRouter } from 'next/navigation';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -15,13 +16,18 @@ import { ManagersFilters } from '@/components/dashboard/manager/managers-filters
 import { ManagersTable } from '@/components/dashboard/manager/managers-table';
 import { useUser } from '@/hooks/use-user';
 import { useAdmins } from '@/hooks/queries/use-admins';
+import { paths } from '@/paths';
 import { filterAdmins } from '@/lib/admin-filters';
+import { isAdmin } from '@/lib/roles';
 import { paginateDevices } from '@/lib/device-filters';
 import { useManagersStore } from '@/stores/managers-store';
 import type { AdminUser } from '@/types/admin';
 
-export function ManagersPageContent(): React.JSX.Element {
-  const { data: admins = [], isLoading, isError, error, refetch, isFetching } = useAdmins();
+export function ManagersPageContent(): React.JSX.Element | null {
+  const router = useRouter();
+  const { user, isLoading: isUserLoading } = useUser();
+  const canManageStaff = isAdmin(user?.role);
+  const { data: admins = [], isLoading, isError, error, refetch, isFetching } = useAdmins(canManageStaff);
   const search = useManagersStore((state) => state.search);
   const page = useManagersStore((state) => state.page);
   const rowsPerPage = useManagersStore((state) => state.rowsPerPage);
@@ -29,7 +35,12 @@ export function ManagersPageContent(): React.JSX.Element {
   const setRowsPerPage = useManagersStore((state) => state.setRowsPerPage);
   const [createOpen, setCreateOpen] = React.useState(false);
   const [editingUser, setEditingUser] = React.useState<AdminUser | null>(null);
-  const { user } = useUser();
+
+  React.useEffect(() => {
+    if (!isUserLoading && !canManageStaff) {
+      router.replace(paths.dashboard.customers);
+    }
+  }, [canManageStaff, isUserLoading, router]);
 
   const filteredAdmins = React.useMemo(() => filterAdmins(admins, search), [admins, search]);
   const isLastAdmin = Boolean(
@@ -40,7 +51,7 @@ export function ManagersPageContent(): React.JSX.Element {
     [filteredAdmins, page, rowsPerPage]
   );
 
-  if (isLoading) {
+  if (isUserLoading || !canManageStaff || isLoading) {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
         <CircularProgress />

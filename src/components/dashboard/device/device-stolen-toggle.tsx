@@ -9,6 +9,8 @@ import Switch from '@mui/material/Switch';
 import Typography from '@mui/material/Typography';
 
 import { useUpdateDeviceStolenStatus } from '@/hooks/queries/use-update-device-stolen-status';
+import { useUser } from '@/hooks/use-user';
+import { isAdmin } from '@/lib/roles';
 import type { Device } from '@/types/device';
 
 export interface DeviceStolenToggleProps {
@@ -18,10 +20,12 @@ export interface DeviceStolenToggleProps {
 
 export function DeviceStolenToggle({ device, onUpdated }: DeviceStolenToggleProps): React.JSX.Element {
   const { mutate, isPending, error, reset } = useUpdateDeviceStolenStatus();
+  const { user } = useUser();
+  const canEdit = isAdmin(user?.role);
   const isStolen = device.isStolen ?? false;
 
   const handleToggle = (checked: boolean): void => {
-    if (checked === isStolen) {
+    if (!canEdit || checked === isStolen) {
       return;
     }
 
@@ -47,13 +51,13 @@ export function DeviceStolenToggle({ device, onUpdated }: DeviceStolenToggleProp
             <Switch
               checked={isStolen}
               color="error"
-              disabled={isPending}
+              disabled={isPending || !canEdit}
               onChange={(event) => {
                 handleToggle(event.target.checked);
               }}
             />
           }
-          disabled={isPending}
+          disabled={isPending || !canEdit}
           label={isStolen ? 'Marked as stolen' : 'Not stolen'}
           sx={{ ml: 0 }}
         />

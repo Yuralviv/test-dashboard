@@ -15,7 +15,9 @@ import Typography from '@mui/material/Typography';
 import { DASHBOARD_MAP_HEIGHT_PX, MAP_BASE_LAYERS, type MapBaseLayer } from '@/components/dashboard/maps/map-constants';
 import { DeviceDetailsModal } from '@/components/dashboard/device/device-details-modal';
 import { useDevices } from '@/hooks/queries/use-devices';
+import { useUser } from '@/hooks/use-user';
 import { hasValidGeo } from '@/lib/device-geo';
+import { isAdmin } from '@/lib/roles';
 import type { Device } from '@/types/device';
 
 const DevicesMap = dynamic(
@@ -44,6 +46,8 @@ const DevicesMap = dynamic(
 
 export function MapsPageContent(): React.JSX.Element {
   const { data: devices = [], isLoading, isError, error, refetch, isFetching } = useDevices();
+  const { user } = useUser();
+  const canOpenDevice = isAdmin(user?.role);
   const [selectedDevice, setSelectedDevice] = React.useState<Device | null>(null);
   const [baseLayer, setBaseLayer] = React.useState<MapBaseLayer>('road');
 
@@ -133,20 +137,22 @@ export function MapsPageContent(): React.JSX.Element {
         <DevicesMap
           baseLayer={baseLayer}
           devices={mappableDevices}
-          onDeviceSelect={setSelectedDevice}
-          selectedDeviceId={selectedDevice?.id}
+          onDeviceSelect={canOpenDevice ? setSelectedDevice : undefined}
+          selectedDeviceId={canOpenDevice ? selectedDevice?.id : null}
         />
       )}
 
-      <DeviceDetailsModal
-        device={selectedDevice}
-        onClose={() => {
-          setSelectedDevice(null);
-        }}
-        onDeviceUpdated={setSelectedDevice}
-        open={selectedDevice !== null}
-        showLocation={false}
-      />
+      {canOpenDevice ? (
+        <DeviceDetailsModal
+          device={selectedDevice}
+          onClose={() => {
+            setSelectedDevice(null);
+          }}
+          onDeviceUpdated={setSelectedDevice}
+          open={selectedDevice !== null}
+          showLocation={false}
+        />
+      ) : null}
     </Stack>
   );
 }
