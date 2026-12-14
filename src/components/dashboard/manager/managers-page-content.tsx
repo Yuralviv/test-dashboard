@@ -7,7 +7,9 @@ import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { PlusIcon } from '@phosphor-icons/react/dist/ssr/Plus';
 
+import { CreateUserDialog } from '@/components/dashboard/manager/create-user-dialog';
 import { ManagersFilters } from '@/components/dashboard/manager/managers-filters';
 import { ManagersTable } from '@/components/dashboard/manager/managers-table';
 import { useAdmins } from '@/hooks/queries/use-admins';
@@ -22,6 +24,7 @@ export function ManagersPageContent(): React.JSX.Element {
   const rowsPerPage = useManagersStore((state) => state.rowsPerPage);
   const setPage = useManagersStore((state) => state.setPage);
   const setRowsPerPage = useManagersStore((state) => state.setRowsPerPage);
+  const [createOpen, setCreateOpen] = React.useState(false);
 
   const filteredAdmins = React.useMemo(() => filterAdmins(admins, search), [admins, search]);
   const paginatedAdmins = React.useMemo(
@@ -54,7 +57,11 @@ export function ManagersPageContent(): React.JSX.Element {
 
   return (
     <Stack spacing={3}>
-      <Stack direction="row" spacing={3} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={2}
+        sx={{ alignItems: { xs: 'flex-start', sm: 'center' }, justifyContent: 'space-between' }}
+      >
         <Stack spacing={1}>
           <Typography variant="h4">Managers</Typography>
           <Typography color="text.secondary" variant="body2">
@@ -62,6 +69,15 @@ export function ManagersPageContent(): React.JSX.Element {
             {isFetching ? ' · Updating…' : null}
           </Typography>
         </Stack>
+        <Button
+          onClick={() => {
+            setCreateOpen(true);
+          }}
+          startIcon={<PlusIcon fontSize="var(--icon-fontSize-md)" />}
+          variant="contained"
+        >
+          Add user
+        </Button>
       </Stack>
       <ManagersFilters />
       <ManagersTable
@@ -71,6 +87,12 @@ export function ManagersPageContent(): React.JSX.Element {
         page={page}
         rows={paginatedAdmins}
         rowsPerPage={rowsPerPage}
+      />
+      <CreateUserDialog
+        onClose={() => {
+          setCreateOpen(false);
+        }}
+        open={createOpen}
       />
     </Stack>
   );

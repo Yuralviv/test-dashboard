@@ -1,5 +1,7 @@
 export type AdminRole = 'CUSTOMER' | 'MANAGER' | 'ADMIN';
 
+export type StaffRole = 'ADMIN' | 'MANAGER';
+
 export interface AdminUser {
   id: string;
   email: string;
@@ -11,4 +13,12 @@ export interface AdminUser {
 export interface AdminListResponse {
   admins: AdminUser[];
   total: number;
+}
+
+export interface CreateStaffUserPayload {
+  email: string;
+  password: string;
+  firstName: string;
+  lastName: string;
+  role: StaffRole;
 }
