@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import Chip from '@mui/material/Chip';
 import Divider from '@mui/material/Divider';
@@ -20,6 +21,7 @@ interface ManagersTableProps {
   page: number;
   rows: AdminUser[];
   rowsPerPage: number;
+  onEdit: (user: AdminUser) => void;
   onPageChange: (page: number) => void;
   onRowsPerPageChange: (rowsPerPage: number) => void;
 }
@@ -38,6 +40,7 @@ function getRoleColor(role: AdminRole): 'default' | 'primary' | 'secondary' {
 
 export function ManagersTable({
   count,
+  onEdit,
   onPageChange,
   page,
   rows,
@@ -53,12 +56,13 @@ export function ManagersTable({
               <TableCell>Name</TableCell>
               <TableCell>Email</TableCell>
               <TableCell>Role</TableCell>
+              <TableCell align="right">Actions</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {rows.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={3}>
+                <TableCell colSpan={4}>
                   <Typography color="text.secondary" sx={{ py: 2, textAlign: 'center' }} variant="body2">
                     No managers found
                   </Typography>
@@ -71,6 +75,17 @@ export function ManagersTable({
                   <TableCell>{row.email}</TableCell>
                   <TableCell>
                     <Chip color={getRoleColor(row.role)} label={row.role} size="small" variant="outlined" />
+                  </TableCell>
+                  <TableCell align="right">
+                    <Button
+                      onClick={() => {
+                        onEdit(row);
+                      }}
+                      size="small"
+                      variant="outlined"
+                    >
+                      Edit
+                    </Button>
                   </TableCell>
                 </TableRow>
               ))

@@ -10,12 +10,15 @@ import Typography from '@mui/material/Typography';
 import { PlusIcon } from '@phosphor-icons/react/dist/ssr/Plus';
 
 import { CreateUserDialog } from '@/components/dashboard/manager/create-user-dialog';
+import { EditUserDialog } from '@/components/dashboard/manager/edit-user-dialog';
 import { ManagersFilters } from '@/components/dashboard/manager/managers-filters';
 import { ManagersTable } from '@/components/dashboard/manager/managers-table';
+import { useUser } from '@/hooks/use-user';
 import { useAdmins } from '@/hooks/queries/use-admins';
 import { filterAdmins } from '@/lib/admin-filters';
 import { paginateDevices } from '@/lib/device-filters';
 import { useManagersStore } from '@/stores/managers-store';
+import type { AdminUser } from '@/types/admin';
 
 export function ManagersPageContent(): React.JSX.Element {
   const { data: admins = [], isLoading, isError, error, refetch, isFetching } = useAdmins();
@@ -25,8 +28,13 @@ export function ManagersPageContent(): React.JSX.Element {
   const setPage = useManagersStore((state) => state.setPage);
   const setRowsPerPage = useManagersStore((state) => state.setRowsPerPage);
   const [createOpen, setCreateOpen] = React.useState(false);
+  const [editingUser, setEditingUser] = React.useState<AdminUser | null>(null);
+  const { user } = useUser();
 
   const filteredAdmins = React.useMemo(() => filterAdmins(admins, search), [admins, search]);
+  const isLastAdmin = Boolean(
+    editingUser?.role === 'ADMIN' && admins.filter((admin) => admin.role === 'ADMIN').length <= 1
+  );
   const paginatedAdmins = React.useMemo(
     () => paginateDevices(filteredAdmins, page, rowsPerPage),
     [filteredAdmins, page, rowsPerPage]
@@ -82,6 +90,7 @@ export function ManagersPageContent(): React.JSX.Element {
       <ManagersFilters />
       <ManagersTable
         count={filteredAdmins.length}
+        onEdit={setEditingUser}
         onPageChange={setPage}
         onRowsPerPageChange={setRowsPerPage}
         page={page}
@@ -93,6 +102,15 @@ export function ManagersPageContent(): React.JSX.Element {
           setCreateOpen(false);
         }}
         open={createOpen}
+      />
+      <EditUserDialog
+        currentUserId={user?.id}
+        isLastAdmin={isLastAdmin}
+        onClose={() => {
+          setEditingUser(null);
+        }}
+        open={editingUser !== null}
+        user={editingUser}
       />
     </Stack>
   );

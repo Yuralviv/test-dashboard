@@ -22,3 +22,11 @@ export interface CreateStaffUserPayload {
   lastName: string;
   role: StaffRole;
 }
+
+export interface UpdateStaffUserPayload {
+  email: string;
+  password?: string;
+  firstName: string;
+  lastName: string;
+  role: StaffRole;
+}
