@@ -12,6 +12,20 @@ import OutlinedInput from '@mui/material/OutlinedInput';
 
 import { useUser } from '@/hooks/use-user';
 
+const ROLE_LABELS: Record<string, string> = {
+  ADMIN: 'Admin',
+  MANAGER: 'Manager',
+  CUSTOMER: 'Customer',
+};
+
+function formatRole(role?: string): string {
+  if (!role) {
+    return '';
+  }
+
+  return ROLE_LABELS[role] ?? role;
+}
+
 export function AccountDetailsForm(): React.JSX.Element {
   const { user } = useUser();
 
@@ -37,6 +51,12 @@ export function AccountDetailsForm(): React.JSX.Element {
             <FormControl fullWidth>
               <InputLabel>Email address</InputLabel>
               <OutlinedInput label="Email address" name="email" readOnly value={user?.email ?? ''} />
+            </FormControl>
+          </Grid>
+          <Grid size={{ md: 6, xs: 12 }}>
+            <FormControl fullWidth>
+              <InputLabel>Role</InputLabel>
+              <OutlinedInput label="Role" name="role" readOnly value={formatRole(user?.role)} />
             </FormControl>
           </Grid>
         </Grid>

@@ -58,8 +58,10 @@ export interface SignInWithPasswordParams {
   password: string;
 }
 
-export interface ResetPasswordParams {
-  email: string;
+export interface ChangePasswordParams {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
 }
 
 class AuthClient {
@@ -79,8 +81,13 @@ class AuthClient {
     }
   }
 
-  async updatePassword(_: ResetPasswordParams): Promise<{ error?: string }> {
-    return { error: 'Update reset not implemented' };
+  async changePassword(params: ChangePasswordParams): Promise<{ error?: string }> {
+    try {
+      await axiosClient.patch('/auth/crm/reset-password', params);
+      return {};
+    } catch (error) {
+      return { error: getErrorMessage(error) };
+    }
   }
 
   async getUser(): Promise<{ data?: User | null; error?: string }> {
