@@ -13,6 +13,7 @@ import { DevicesFilters } from '@/components/dashboard/device/devices-filters';
 import { DevicesTable } from '@/components/dashboard/device/devices-table';
 import { useDevices } from '@/hooks/queries/use-devices';
 import { filterDevices, paginateDevices } from '@/lib/device-filters';
+import { hasValidGeo } from '@/lib/device-geo';
 import { useDevicesStore } from '@/stores/devices-store';
 import type { Device } from '@/types/device';
 
@@ -26,6 +27,8 @@ export function DevicesPageContent(): React.JSX.Element {
   const [selectedDevice, setSelectedDevice] = React.useState<Device | null>(null);
 
   const filteredDevices = React.useMemo(() => filterDevices(devices, search), [devices, search]);
+  const stolenCount = filteredDevices.filter((device) => device.isStolen).length;
+  const locatedCount = filteredDevices.filter((device) => hasValidGeo(device.geo)).length;
   const paginatedDevices = React.useMemo(
     () => paginateDevices(filteredDevices, page, rowsPerPage),
     [filteredDevices, page, rowsPerPage]
@@ -60,8 +63,13 @@ export function DevicesPageContent(): React.JSX.Element {
         <Stack spacing={1}>
           <Typography variant="h4">Devices</Typography>
           <Typography color="text.secondary" variant="body2">
-            {filteredDevices.length} device{filteredDevices.length === 1 ? '' : 's'}
-            {isFetching ? ' · Updating…' : null}
+            Every trolley in the fleet, with status, build, and last update.
+          </Typography>
+          <Typography color="text.secondary" variant="body2">
+            {filteredDevices.length} in the fleet
+            {stolenCount > 0 ? ` · ${stolenCount} stolen` : ''}
+            {locatedCount > 0 ? ` · ${locatedCount} with a location` : ''}
+            {isFetching ? ' · Updating…' : ''}
           </Typography>
         </Stack>
       </Stack>

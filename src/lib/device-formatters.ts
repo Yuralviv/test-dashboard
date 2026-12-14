@@ -1,4 +1,4 @@
-import type { DeviceBatteryType } from '@/types/device';
+import type { Device, DeviceBatteryType } from '@/types/device';
 
 export function formatOptionalString(value: string | undefined): string {
   return value ?? '—';
@@ -42,6 +42,28 @@ export function formatBatteryType(value: unknown): string {
 
 export function formatOptionalPercent(value: number | undefined): string {
   return value === undefined ? '—' : `${value}%`;
+}
+
+export function formatBatteryLevel(batteryState: Device['batteryState'] | undefined): string {
+  if (batteryState && typeof batteryState === 'object') {
+    return formatOptionalPercent(batteryState.level);
+  }
+
+  if (typeof batteryState === 'number' && batteryState >= 0 && batteryState <= 100) {
+    return `${batteryState}%`;
+  }
+
+  return '—';
+}
+
+export function formatDeviceBatterySummary(device: Pick<Device, 'batteryState' | 'batteryType'>): string {
+  const level = formatBatteryLevel(device.batteryState);
+
+  if (level !== '—') {
+    return level;
+  }
+
+  return formatBatteryType(device.batteryType);
 }
 
 export function formatOptionalBoolean(value: boolean | undefined): string {

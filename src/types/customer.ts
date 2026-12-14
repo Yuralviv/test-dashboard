@@ -5,15 +5,15 @@ export interface Customer {
   firstName: string;
   lastName: string;
   email: string;
+  phoneNumber?: string;
+  id_country?: number;
 }
 
 export interface CustomerProfile extends Customer {
-  phoneNumber?: string;
   address?: string;
   address2?: string;
   city?: string;
   postalCode?: string;
-  id_country?: number;
   countryName?: string;
   countryShort?: string;
   id_state?: number;
@@ -52,6 +52,8 @@ export interface SearchCustomerSummary {
   firstName: string;
   lastName: string;
   email: string;
+  phoneNumber?: string;
+  id_country?: number;
   deviceCount: number;
 }
 

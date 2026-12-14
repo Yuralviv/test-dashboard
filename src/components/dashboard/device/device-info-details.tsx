@@ -8,7 +8,7 @@ import dayjs from 'dayjs';
 
 import { DeviceBatteryTypeToggle } from '@/components/dashboard/device/device-battery-type-toggle';
 import { DeviceStolenToggle } from '@/components/dashboard/device/device-stolen-toggle';
-import { formatOptionalPercent, formatOptionalString } from '@/lib/device-formatters';
+import { formatOptionalString } from '@/lib/device-formatters';
 import type { Device } from '@/types/device';
 
 export interface DeviceInfoDetailsProps {
@@ -27,7 +27,6 @@ export function DeviceInfoDetails({ device, onDeviceUpdated }: DeviceInfoDetails
       </Grid>
       <DetailItem label="Build version" value={formatOptionalString(device.firmwareVersion)} />
       <DetailItem label="OS" value={formatOptionalString(device.os)} />
-      <DetailItem label="Battery level" value={formatOptionalPercent(device.batteryState?.level)} />
       <Grid size={{ md: 6, xs: 12 }}>
         <DeviceStolenToggle device={device} onUpdated={onDeviceUpdated} />
       </Grid>

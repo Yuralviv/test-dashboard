@@ -1,0 +1,1462 @@
+{
+  "countryList": [
+    {
+      "id_continent": "AS",
+      "id_country": 86,
+      "countryFull": "British Indian Ocean Territory (Chagos Archip",
+      "countryShort": "IOT"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 96,
+      "countryFull": "Brunei Darussalam",
+      "countryShort": "BRN"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 162,
+      "countryFull": "Christmas Island",
+      "countryShort": "CXR"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 166,
+      "countryFull": "Cocos (Keeling) Islands",
+      "countryShort": "CCK"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 626,
+      "countryFull": "Democratic Republic of Timor-Leste",
+      "countryShort": "TLS"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 144,
+      "countryFull": "Democratic Socialist Republic of Sri Lanka",
+      "countryShort": "LKA"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 524,
+      "countryFull": "Federal Democratic Republic of Nepal",
+      "countryShort": "NPL"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 268,
+      "countryFull": "Georgia",
+      "countryShort": "GEO"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 400,
+      "countryFull": "Hashemite Kingdom of Jordan",
+      "countryShort": "JOR"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 344,
+      "countryFull": "Hong Kong Special Administrative Region of Ch",
+      "countryShort": "HKG"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 4,
+      "countryFull": "Islamic Republic of Afghanistan",
+      "countryShort": "AFG"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 364,
+      "countryFull": "Islamic Republic of Iran",
+      "countryShort": "IRN"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 586,
+      "countryFull": "Islamic Republic of Pakistan",
+      "countryShort": "PAK"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 392,
+      "countryFull": "Japan",
+      "countryShort": "JPN"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 48,
+      "countryFull": "Kingdom of Bahrain",
+      "countryShort": "BHR"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 64,
+      "countryFull": "Kingdom of Bhutan",
+      "countryShort": "BTN"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 116,
+      "countryFull": "Kingdom of Cambodia",
+      "countryShort": "KHM"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 682,
+      "countryFull": "Kingdom of Saudi Arabia",
+      "countryShort": "SAU"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 764,
+      "countryFull": "Kingdom of Thailand",
+      "countryShort": "THA"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 417,
+      "countryFull": "Kyrgyz Republic",
+      "countryShort": "KGZ"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 418,
+      "countryFull": "Lao People's Democratic Republic",
+      "countryShort": "LAO"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 422,
+      "countryFull": "Lebanese Republic",
+      "countryShort": "LBN"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 446,
+      "countryFull": "Macao Special Administrative Region of China",
+      "countryShort": "MAC"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 458,
+      "countryFull": "Malaysia",
+      "countryShort": "MYS"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 496,
+      "countryFull": "Mongolia",
+      "countryShort": "MNG"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 275,
+      "countryFull": "Occupied Palestinian Territory",
+      "countryShort": "PSE"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 50,
+      "countryFull": "People's Republic of Bangladesh",
+      "countryShort": "BGD"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 156,
+      "countryFull": "People's Republic of China",
+      "countryShort": "CHN"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 51,
+      "countryFull": "Republic of Armenia",
+      "countryShort": "ARM"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 31,
+      "countryFull": "Republic of Azerbaijan",
+      "countryShort": "AZE"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 196,
+      "countryFull": "Republic of Cyprus",
+      "countryShort": "CYP"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 356,
+      "countryFull": "Republic of India",
+      "countryShort": "IND"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 360,
+      "countryFull": "Republic of Indonesia",
+      "countryShort": "IDN"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 368,
+      "countryFull": "Republic of Iraq",
+      "countryShort": "IRQ"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 398,
+      "countryFull": "Republic of Kazakhstan",
+      "countryShort": "KAZ"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 410,
+      "countryFull": "Republic of Korea",
+      "countryShort": "KOR"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 462,
+      "countryFull": "Republic of Maldives",
+      "countryShort": "MDV"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 702,
+      "countryFull": "Republic of Singapore",
+      "countryShort": "SGP"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 762,
+      "countryFull": "Republic of Tajikistan",
+      "countryShort": "TJK"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 608,
+      "countryFull": "Republic of the Philippines",
+      "countryShort": "PHL"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 104,
+      "countryFull": "Republic of the Union of Myanmar",
+      "countryShort": "MMR"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 792,
+      "countryFull": "Republic of Turkey",
+      "countryShort": "TUR"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 860,
+      "countryFull": "Republic of Uzbekistan",
+      "countryShort": "UZB"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 704,
+      "countryFull": "Socialist Republic of Vietnam",
+      "countryShort": "VNM"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 376,
+      "countryFull": "State of Israel",
+      "countryShort": "ISR"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 414,
+      "countryFull": "State of Kuwait",
+      "countryShort": "KWT"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 634,
+      "countryFull": "State of Qatar",
+      "countryShort": "QAT"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 512,
+      "countryFull": "Sultanate of Oman",
+      "countryShort": "OMN"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 760,
+      "countryFull": "Syrian Arab Republic",
+      "countryShort": "SYR"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 158,
+      "countryFull": "Taiwan, Province of China",
+      "countryShort": "TWN"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 795,
+      "countryFull": "Turkmenistan",
+      "countryShort": "TKM"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 784,
+      "countryFull": "United Arab Emirates",
+      "countryShort": "ARE"
+    },
+    {
+      "id_continent": "AS",
+      "id_country": 887,
+      "countryFull": "Yemen",
+      "countryShort": "YEM"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 248,
+      "countryFull": "Åland Islands",
+      "countryShort": "ALA"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 831,
+      "countryFull": "Bailiwick of Guernsey",
+      "countryShort": "GGY"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 832,
+      "countryFull": "Bailiwick of Jersey",
+      "countryShort": "JEY"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 70,
+      "countryFull": "Bosnia and Herzegovina",
+      "countryShort": "BIH"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 203,
+      "countryFull": "Czech Republic",
+      "countryShort": "CZE"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 827,
+      "countryFull": "Enlgand - United Kingdom",
+      "countryShort": "ENG"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 234,
+      "countryFull": "Faroe Islands",
+      "countryShort": "FRO"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 276,
+      "countryFull": "Federal Republic of Germany",
+      "countryShort": "DEU"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 250,
+      "countryFull": "French Republic",
+      "countryShort": "FRA"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 292,
+      "countryFull": "Gibraltar",
+      "countryShort": "GIB"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 442,
+      "countryFull": "Grand Duchy of Luxembourg",
+      "countryShort": "LUX"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 300,
+      "countryFull": "Hellenic Republic Greece",
+      "countryShort": "GRC"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 336,
+      "countryFull": "Holy See (Vatican City State)",
+      "countryShort": "VAT"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 348,
+      "countryFull": "Hungary",
+      "countryShort": "HUN"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 372,
+      "countryFull": "Ireland",
+      "countryShort": "IRL"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 833,
+      "countryFull": "Isle of Man",
+      "countryShort": "IMN"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 380,
+      "countryFull": "Italian Republic",
+      "countryShort": "ITA"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 56,
+      "countryFull": "Kingdom of Belgium",
+      "countryShort": "BEL"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 208,
+      "countryFull": "Kingdom of Denmark",
+      "countryShort": "DNK"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 578,
+      "countryFull": "Kingdom of Norway",
+      "countryShort": "NOR"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 724,
+      "countryFull": "Kingdom of Spain",
+      "countryShort": "ESP"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 752,
+      "countryFull": "Kingdom of Sweden",
+      "countryShort": "SWE"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 528,
+      "countryFull": "Kingdom of the Netherlands",
+      "countryShort": "NLD"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 499,
+      "countryFull": "Montenegro",
+      "countryShort": "MNE"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 828,
+      "countryFull": "Northern Ireland - United Kingdom",
+      "countryShort": "NIR"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 620,
+      "countryFull": "Portuguese Republic",
+      "countryShort": "PRT"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 20,
+      "countryFull": "Principality of Andorra",
+      "countryShort": "AND"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 438,
+      "countryFull": "Principality of Liechtenstein",
+      "countryShort": "LIE"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 492,
+      "countryFull": "Principality of Monaco",
+      "countryShort": "MCO"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 8,
+      "countryFull": "Republic of Albania",
+      "countryShort": "ALB"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 40,
+      "countryFull": "Republic of Austria",
+      "countryShort": "AUT"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 112,
+      "countryFull": "Republic of Belarus",
+      "countryShort": "BLR"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 100,
+      "countryFull": "Republic of Bulgaria",
+      "countryShort": "BGR"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 191,
+      "countryFull": "Republic of Croatia",
+      "countryShort": "HRV"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 233,
+      "countryFull": "Republic of Estonia",
+      "countryShort": "EST"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 246,
+      "countryFull": "Republic of Finland",
+      "countryShort": "FIN"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 352,
+      "countryFull": "Republic of Iceland",
+      "countryShort": "ISL"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 428,
+      "countryFull": "Republic of Latvia",
+      "countryShort": "LVA"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 440,
+      "countryFull": "Republic of Lithuania",
+      "countryShort": "LTU"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 807,
+      "countryFull": "Republic of Macedonia",
+      "countryShort": "MKD"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 470,
+      "countryFull": "Republic of Malta",
+      "countryShort": "MLT"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 498,
+      "countryFull": "Republic of Moldova",
+      "countryShort": "MDA"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 616,
+      "countryFull": "Republic of Poland",
+      "countryShort": "POL"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 674,
+      "countryFull": "Republic of San Marino",
+      "countryShort": "SMR"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 688,
+      "countryFull": "Republic of Serbia",
+      "countryShort": "SRB"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 705,
+      "countryFull": "Republic of Slovenia",
+      "countryShort": "SVN"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 642,
+      "countryFull": "Romania",
+      "countryShort": "ROU"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 643,
+      "countryFull": "Russian Federation",
+      "countryShort": "RUS"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 829,
+      "countryFull": "Scotland - United Kingdom",
+      "countryShort": "SCT"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 703,
+      "countryFull": "Slovakia (Slovak Republic)",
+      "countryShort": "SVK"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 744,
+      "countryFull": "Svalbard & Jan Mayen Islands",
+      "countryShort": "SJM"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 756,
+      "countryFull": "Swiss Confederation",
+      "countryShort": "CHE"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 804,
+      "countryFull": "Ukraine",
+      "countryShort": "UKR"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 826,
+      "countryFull": "United Kingdom",
+      "countryShort": "GBR"
+    },
+    {
+      "id_continent": "EU",
+      "id_country": 830,
+      "countryFull": "Wales - United Kingdom",
+      "countryShort": "WLS"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 818,
+      "countryFull": "Arab Republic of Egypt",
+      "countryShort": "EGY"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 854,
+      "countryFull": "Burkina Faso",
+      "countryShort": "BFA"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 140,
+      "countryFull": "Central African Republic",
+      "countryShort": "CAF"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 678,
+      "countryFull": "Democratic Republic of Sao Tome and Principe",
+      "countryShort": "STP"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 180,
+      "countryFull": "Democratic Republic of the Congo",
+      "countryShort": "COD"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 231,
+      "countryFull": "Federal Democratic Republic of Ethiopia",
+      "countryShort": "ETH"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 566,
+      "countryFull": "Federal Republic of Nigeria",
+      "countryShort": "NGA"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 266,
+      "countryFull": "Gabonese Republic",
+      "countryShort": "GAB"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 478,
+      "countryFull": "Islamic Republic of Mauritania",
+      "countryShort": "MRT"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 426,
+      "countryFull": "Kingdom of Lesotho",
+      "countryShort": "LSO"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 504,
+      "countryFull": "Kingdom of Morocco",
+      "countryShort": "MAR"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 748,
+      "countryFull": "Kingdom of Swaziland",
+      "countryShort": "SWZ"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 434,
+      "countryFull": "Libya",
+      "countryShort": "LBY"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 175,
+      "countryFull": "Mayotte",
+      "countryShort": "MYT"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 12,
+      "countryFull": "People's Democratic Republic of Algeria",
+      "countryShort": "DZA"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 24,
+      "countryFull": "Republic of Angola",
+      "countryShort": "AGO"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 204,
+      "countryFull": "Republic of Benin",
+      "countryShort": "BEN"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 72,
+      "countryFull": "Republic of Botswana",
+      "countryShort": "BWA"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 108,
+      "countryFull": "Republic of Burundi",
+      "countryShort": "BDI"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 120,
+      "countryFull": "Republic of Cameroon",
+      "countryShort": "CMR"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 132,
+      "countryFull": "Republic of Cape Verde",
+      "countryShort": "CPV"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 148,
+      "countryFull": "Republic of Chad",
+      "countryShort": "TCD"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 384,
+      "countryFull": "Republic of Cote d'Ivoire",
+      "countryShort": "CIV"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 262,
+      "countryFull": "Republic of Djibouti",
+      "countryShort": "DJI"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 226,
+      "countryFull": "Republic of Equatorial Guinea",
+      "countryShort": "GNQ"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 288,
+      "countryFull": "Republic of Ghana",
+      "countryShort": "GHA"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 324,
+      "countryFull": "Republic of Guinea",
+      "countryShort": "GIN"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 624,
+      "countryFull": "Republic of Guinea-Bissau",
+      "countryShort": "GNB"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 404,
+      "countryFull": "Republic of Kenya",
+      "countryShort": "KEN"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 430,
+      "countryFull": "Republic of Liberia",
+      "countryShort": "LBR"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 450,
+      "countryFull": "Republic of Madagascar",
+      "countryShort": "MDG"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 454,
+      "countryFull": "Republic of Malawi",
+      "countryShort": "MWI"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 466,
+      "countryFull": "Republic of Mali",
+      "countryShort": "MLI"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 480,
+      "countryFull": "Republic of Mauritius",
+      "countryShort": "MUS"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 508,
+      "countryFull": "Republic of Mozambique",
+      "countryShort": "MOZ"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 516,
+      "countryFull": "Republic of Namibia",
+      "countryShort": "NAM"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 562,
+      "countryFull": "Republic of Niger",
+      "countryShort": "NER"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 646,
+      "countryFull": "Republic of Rwanda",
+      "countryShort": "RWA"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 686,
+      "countryFull": "Republic of Senegal",
+      "countryShort": "SEN"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 690,
+      "countryFull": "Republic of Seychelles",
+      "countryShort": "SYC"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 694,
+      "countryFull": "Republic of Sierra Leone",
+      "countryShort": "SLE"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 710,
+      "countryFull": "Republic of South Africa",
+      "countryShort": "ZAF"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 728,
+      "countryFull": "Republic of South Sudan",
+      "countryShort": "SSD"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 729,
+      "countryFull": "Republic of Sudan",
+      "countryShort": "SDN"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 178,
+      "countryFull": "Republic of the Congo",
+      "countryShort": "COG"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 270,
+      "countryFull": "Republic of the Gambia",
+      "countryShort": "GMB"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 800,
+      "countryFull": "Republic of Uganda",
+      "countryShort": "UGA"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 894,
+      "countryFull": "Republic of Zambia",
+      "countryShort": "ZMB"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 716,
+      "countryFull": "Republic of Zimbabwe",
+      "countryShort": "ZWE"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 638,
+      "countryFull": "Réunion",
+      "countryShort": "REU"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 654,
+      "countryFull": "Saint Helena, Ascension and Tristan da Cunha",
+      "countryShort": "SHN"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 706,
+      "countryFull": "Somali Republic",
+      "countryShort": "SOM"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 232,
+      "countryFull": "State of Eritrea",
+      "countryShort": "ERI"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 768,
+      "countryFull": "Togolese Republic",
+      "countryShort": "TGO"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 788,
+      "countryFull": "Tunisian Republic",
+      "countryShort": "TUN"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 174,
+      "countryFull": "Union of the Comoros",
+      "countryShort": "COM"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 834,
+      "countryFull": "United Republic of Tanzania",
+      "countryShort": "TZA"
+    },
+    {
+      "id_continent": "AF",
+      "id_country": 732,
+      "countryFull": "Western Sahara",
+      "countryShort": "ESH"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 660,
+      "countryFull": "Anguilla",
+      "countryShort": "AIA"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 28,
+      "countryFull": "Antigua and Barbuda",
+      "countryShort": "ATG"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 533,
+      "countryFull": "Aruba",
+      "countryShort": "ABW"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 52,
+      "countryFull": "Barbados",
+      "countryShort": "BRB"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 84,
+      "countryFull": "Belize",
+      "countryShort": "BLZ"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 60,
+      "countryFull": "Bermuda",
+      "countryShort": "BMU"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 535,
+      "countryFull": "Bonaire, Sint Eustatius and Saba",
+      "countryShort": "BES"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 92,
+      "countryFull": "British Virgin Islands",
+      "countryShort": "VGB"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 124,
+      "countryFull": "Canada",
+      "countryShort": "CAN"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 136,
+      "countryFull": "Cayman Islands",
+      "countryShort": "CYM"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 212,
+      "countryFull": "Commonwealth of Dominica",
+      "countryShort": "DMA"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 630,
+      "countryFull": "Commonwealth of Puerto Rico",
+      "countryShort": "PRI"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 44,
+      "countryFull": "Commonwealth of the Bahamas",
+      "countryShort": "BHS"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 531,
+      "countryFull": "Curaçao",
+      "countryShort": "CUW"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 214,
+      "countryFull": "Dominican Republic",
+      "countryShort": "DOM"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 659,
+      "countryFull": "Federation of Saint Kitts and Nevis",
+      "countryShort": "KNA"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 304,
+      "countryFull": "Greenland",
+      "countryShort": "GRL"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 308,
+      "countryFull": "Grenada",
+      "countryShort": "GRD"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 312,
+      "countryFull": "Guadeloupe",
+      "countryShort": "GLP"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 388,
+      "countryFull": "Jamaica",
+      "countryShort": "JAM"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 474,
+      "countryFull": "Martinique",
+      "countryShort": "MTQ"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 500,
+      "countryFull": "Montserrat",
+      "countryShort": "MSR"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 188,
+      "countryFull": "Republic of Costa Rica",
+      "countryShort": "CRI"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 895,
+      "countryFull": "Republic of Cuba",
+      "countryShort": "CUB"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 222,
+      "countryFull": "Republic of El Salvador",
+      "countryShort": "SLV"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 320,
+      "countryFull": "Republic of Guatemala",
+      "countryShort": "GTM"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 332,
+      "countryFull": "Republic of Haiti",
+      "countryShort": "HTI"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 340,
+      "countryFull": "Republic of Honduras",
+      "countryShort": "HND"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 558,
+      "countryFull": "Republic of Nicaragua",
+      "countryShort": "NIC"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 591,
+      "countryFull": "Republic of Panama",
+      "countryShort": "PAN"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 780,
+      "countryFull": "Republic of Trinidad and Tobago",
+      "countryShort": "TTO"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 652,
+      "countryFull": "Saint Barthélemy",
+      "countryShort": "BLM"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 662,
+      "countryFull": "Saint Lucia",
+      "countryShort": "LCA"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 663,
+      "countryFull": "Saint Martin (French part)",
+      "countryShort": "MAF"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 666,
+      "countryFull": "Saint Pierre and Miquelon",
+      "countryShort": "SPM"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 670,
+      "countryFull": "Saint Vincent and the Grenadines",
+      "countryShort": "VCT"
+    },
+    {
+      "id_continent": "NA",
+      "id_country": 534,
+      "countryFull": "Sint Maarten (Dutch part)",
+      "countryShort": "SXM"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 32,
+      "countryFull": "Argentine Republic",
+      "countryShort": "ARG"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 862,
+      "countryFull": "Bolivarian Republic of Venezuela",
+      "countryShort": "VEN"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 328,
+      "countryFull": "Co-operative Republic of Guyana",
+      "countryShort": "GUY"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 858,
+      "countryFull": "Eastern Republic of Uruguay",
+      "countryShort": "URY"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 238,
+      "countryFull": "Falkland Islands (Malvinas)",
+      "countryShort": "FLK"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 76,
+      "countryFull": "Federative Republic of Brazil",
+      "countryShort": "BRA"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 254,
+      "countryFull": "French Guiana",
+      "countryShort": "GUF"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 68,
+      "countryFull": "Plurinational State of Bolivia",
+      "countryShort": "BOL"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 152,
+      "countryFull": "Republic of Chile",
+      "countryShort": "CHL"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 170,
+      "countryFull": "Republic of Colombia",
+      "countryShort": "COL"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 218,
+      "countryFull": "Republic of Ecuador",
+      "countryShort": "ECU"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 600,
+      "countryFull": "Republic of Paraguay",
+      "countryShort": "PRY"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 604,
+      "countryFull": "Republic of Peru",
+      "countryShort": "PER"
+    },
+    {
+      "id_continent": "SA",
+      "id_country": 740,
+      "countryFull": "Republic of Suriname",
+      "countryShort": "SUR"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 16,
+      "countryFull": "American Samoa",
+      "countryShort": "ASM"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 36,
+      "countryFull": "Commonwealth of Australia",
+      "countryShort": "AUS"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 580,
+      "countryFull": "Commonwealth of the Northern Mariana Islands",
+      "countryShort": "MNP"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 184,
+      "countryFull": "Cook Islands",
+      "countryShort": "COK"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 583,
+      "countryFull": "Federated States of Micronesia",
+      "countryShort": "FSM"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 258,
+      "countryFull": "French Polynesia",
+      "countryShort": "PYF"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 316,
+      "countryFull": "Guam",
+      "countryShort": "GUM"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 598,
+      "countryFull": "Independent State of Papua New Guinea",
+      "countryShort": "PNG"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 882,
+      "countryFull": "Independent State of Samoa",
+      "countryShort": "WSM"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 776,
+      "countryFull": "Kingdom of Tonga",
+      "countryShort": "TON"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 540,
+      "countryFull": "New Caledonia",
+      "countryShort": "NCL"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 554,
+      "countryFull": "New Zealand",
+      "countryShort": "NZL"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 570,
+      "countryFull": "Niue",
+      "countryShort": "NIU"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 574,
+      "countryFull": "Norfolk Island",
+      "countryShort": "NFK"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 612,
+      "countryFull": "Pitcairn Islands",
+      "countryShort": "PCN"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 242,
+      "countryFull": "Republic of Fiji",
+      "countryShort": "FJI"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 296,
+      "countryFull": "Republic of Kiribati",
+      "countryShort": "KIR"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 520,
+      "countryFull": "Republic of Nauru",
+      "countryShort": "NRU"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 585,
+      "countryFull": "Republic of Palau",
+      "countryShort": "PLW"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 584,
+      "countryFull": "Republic of the Marshall Islands",
+      "countryShort": "MHL"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 548,
+      "countryFull": "Republic of Vanuatu",
+      "countryShort": "VUT"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 90,
+      "countryFull": "Solomon Islands",
+      "countryShort": "SLB"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 772,
+      "countryFull": "Tokelau",
+      "countryShort": "TKL"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 798,
+      "countryFull": "Tuvalu",
+      "countryShort": "TUV"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 581,
+      "countryFull": "United States Minor Outlying Islands",
+      "countryShort": "UMI"
+    },
+    {
+      "id_continent": "OC",
+      "id_country": 876,
+      "countryFull": "Wallis and Futuna",
+      "countryShort": "WLF"
+    }
+  ]
+}

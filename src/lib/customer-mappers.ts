@@ -21,6 +21,8 @@ export function mapSearchResultToUi(item: ApiCustomerSearchResult): CustomerSear
     firstName: item.customer.firstName,
     lastName: item.customer.lastName,
     email: item.customer.email,
+    phoneNumber: item.customer.phoneNumber,
+    id_country: item.customer.id_country,
     devices: item.devices,
   };
 

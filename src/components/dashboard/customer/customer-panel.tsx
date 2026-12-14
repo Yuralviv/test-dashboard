@@ -4,6 +4,7 @@ import * as React from 'react';
 import Accordion from '@mui/material/Accordion';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
+import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
@@ -12,10 +13,11 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { CaretDownIcon } from '@phosphor-icons/react/dist/ssr/CaretDown';
 
-import { CustomerDevicesTable } from '@/components/dashboard/customer/customer-devices-table';
-import { HighlightText } from '@/components/dashboard/customer/highlight-text';
 import type { CustomerSearchResult } from '@/types/customer';
 import type { Device } from '@/types/device';
+import { getCountryName } from '@/lib/countries';
+import { CustomerDevicesList } from '@/components/dashboard/customer/customer-devices-list';
+import { HighlightText } from '@/components/dashboard/customer/highlight-text';
 
 interface CustomerPanelProps {
   expanded: boolean;
@@ -48,6 +50,8 @@ export function CustomerPanel({
   const devicesToShow = allDevices ?? visibleDevices;
   const showingPartialMatch = hasMoreDevices && allDevices === null;
   const customerName = `${customer.firstName} ${customer.lastName}`;
+  const contactLine = [customer.phoneNumber, getCountryName(customer.id_country)].filter(Boolean).join(' · ');
+  const initials = `${customer.firstName.charAt(0)}${customer.lastName.charAt(0)}`.trim().toUpperCase() || '?';
 
   async function handleShowAllDevices(): Promise<void> {
     if (!onLoadAllDevices || allDevices) {
@@ -85,14 +89,24 @@ export function CustomerPanel({
             spacing={{ sm: 2, xs: 0.5 }}
             sx={{ alignItems: { sm: 'center', xs: 'flex-start' }, justifyContent: 'space-between', width: '100%' }}
           >
-            <Box sx={{ minWidth: 0 }}>
-              <Typography sx={{ fontWeight: 600 }} variant="subtitle1">
-                {customerName}
-              </Typography>
-              <Typography color="text.secondary" noWrap variant="body2">
-                <HighlightText query={searchQuery} text={customer.email} />
-              </Typography>
-            </Box>
+            <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', minWidth: 0 }}>
+              <Avatar sx={{ bgcolor: 'primary.main', fontSize: 14, fontWeight: 700, height: 40, width: 40 }}>
+                {initials}
+              </Avatar>
+              <Box sx={{ minWidth: 0 }}>
+                <Typography sx={{ fontWeight: 600 }} variant="subtitle1">
+                  {customerName}
+                </Typography>
+                <Typography color="text.secondary" noWrap variant="body2">
+                  <HighlightText query={searchQuery} text={customer.email} />
+                </Typography>
+                {contactLine ? (
+                  <Typography color="text.secondary" noWrap variant="body2">
+                    {contactLine}
+                  </Typography>
+                ) : null}
+              </Box>
+            </Stack>
             <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexShrink: 0 }}>
               <Button
                 component="div"
@@ -103,7 +117,7 @@ export function CustomerPanel({
                 role="button"
                 size="small"
                 tabIndex={0}
-                variant="outlined"
+                variant="contained"
                 onKeyDown={(event) => {
                   if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
@@ -115,7 +129,7 @@ export function CustomerPanel({
                 Account
               </Button>
               <Chip
-                label={`${totalDeviceCount} device${totalDeviceCount === 1 ? '' : 's'}`}
+                label={`${totalDeviceCount} trolley${totalDeviceCount === 1 ? '' : 's'}`}
                 size="small"
                 variant="outlined"
               />
@@ -134,14 +148,17 @@ export function CustomerPanel({
       </AccordionSummary>
 
       <AccordionDetails sx={{ pt: 0 }}>
-        <Stack spacing={2}>
+        <Stack spacing={1}>
+          <Typography sx={{ fontWeight: 600 }} variant="subtitle2">
+            Linked trolleys
+          </Typography>
           {showingPartialMatch ? (
             <Typography color="text.secondary" variant="body2">
-              Showing {visibleDevices.length} matched device{visibleDevices.length === 1 ? '' : 's'} of {totalDeviceCount}
+              Showing {visibleDevices.length} matched trolley{visibleDevices.length === 1 ? '' : 's'} of {totalDeviceCount}
             </Typography>
           ) : null}
 
-          <CustomerDevicesTable devices={devicesToShow} onDetailsClick={onDetailsClick} searchQuery={searchQuery} />
+          <CustomerDevicesList devices={devicesToShow} onOpenDevice={onDetailsClick} searchQuery={searchQuery} />
 
           {showingPartialMatch ? (
             <Button
@@ -153,7 +170,7 @@ export function CustomerPanel({
               startIcon={isLoadingAll ? <CircularProgress size={16} /> : null}
               sx={{ alignSelf: 'flex-start' }}
             >
-              {isLoadingAll ? 'Loading devices…' : `Show all ${totalDeviceCount} devices`}
+              {isLoadingAll ? 'Loading trolleys…' : `Show all ${totalDeviceCount} trolleys`}
             </Button>
           ) : null}
 

@@ -90,7 +90,7 @@ export function CustomersPageContent(): React.JSX.Element {
 
     const total = listQuery.data?.meta.total ?? 0;
 
-    return `${total} customer${total === 1 ? '' : 's'} · expand to browse${isFetching ? ' · Updating…' : ''}`;
+    return `${total} account${total === 1 ? '' : 's'}${isFetching ? ' · Updating…' : ''}`;
   }
 
   if (!isSearching && isLoading) {
@@ -120,6 +120,9 @@ export function CustomersPageContent(): React.JSX.Element {
     <Stack spacing={3}>
       <Stack spacing={1}>
         <Typography variant="h4">Customers</Typography>
+        <Typography color="text.secondary" variant="body2">
+          People and the trolleys on their account. Open a card for contact details.
+        </Typography>
         <Typography color="text.secondary" variant="body2">
           {getSubtitle()}
         </Typography>

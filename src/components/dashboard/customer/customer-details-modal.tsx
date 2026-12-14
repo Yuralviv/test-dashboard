@@ -74,6 +74,7 @@ export function CustomerDetailsModal({
               <DetailItem label="Last name" value={customer.lastName} />
               <DetailItem label="Email" value={customer.email} />
               {customer.phoneNumber ? <DetailItem label="Phone number" value={customer.phoneNumber} /> : null}
+              {customer.countryName ? <DetailItem label="Country" value={customer.countryName} /> : null}
             </Grid>
           </Section>
 
@@ -203,12 +204,16 @@ function DetailItem({ copyable, label, monospace, value }: DetailItemProps): Rea
 }
 
 function formatAddress(customer: CustomerProfile): string | null {
-  const lines = [
-    customer.address,
-    customer.address2,
-    [customer.city, customer.stateName, customer.postalCode].filter(Boolean).join(', '),
-    customer.countryName,
-  ].filter(Boolean);
+  const locality = [customer.city, customer.stateName, customer.postalCode].filter(Boolean).join(', ');
+  const lines = [customer.address, customer.address2, locality].filter(Boolean);
 
-  return lines.length > 0 ? lines.join('\n') : null;
+  if (lines.length === 0) {
+    return null;
+  }
+
+  if (customer.countryName) {
+    lines.push(customer.countryName);
+  }
+
+  return lines.join('\n');
 }

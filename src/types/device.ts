@@ -23,7 +23,7 @@ export interface Device {
   os?: DeviceOs;
   firmwareVersion?: string;
   geo: DeviceGeo[] | null;
-  batteryState: DeviceBatteryState;
+  batteryState: DeviceBatteryState | number | null;
   createdAt: string;
   updatedAt: string;
 }
