@@ -13,7 +13,7 @@ import Typography from '@mui/material/Typography';
 import { XIcon } from '@phosphor-icons/react/dist/ssr/X';
 
 import { DeviceInfoDetails } from '@/components/dashboard/device/device-info-details';
-import { hasValidGeo } from '@/lib/device-geo';
+import { getValidGeoPoints } from '@/lib/device-geo';
 import type { Device } from '@/types/device';
 
 const DeviceLocationMap = dynamic(
@@ -46,7 +46,8 @@ export function DeviceDetailsModal({
     return <></>;
   }
 
-  const showMap = showLocation && hasValidGeo(device.geo);
+  const track = getValidGeoPoints(device.geo);
+  const showMap = showLocation && track.length > 0;
 
   return (
     <Dialog fullWidth maxWidth="md" onClose={onClose} open={open}>
@@ -71,7 +72,7 @@ export function DeviceDetailsModal({
               <Stack spacing={1.5}>
                 <Typography variant="subtitle1">Location</Typography>
                 {showMap ? (
-                  <DeviceLocationMap lat={device.geo.lat} lng={device.geo.lng} />
+                  <DeviceLocationMap deviceId={device.id} points={track} />
                 ) : (
                   <Typography color="text.secondary" variant="body2">
                     Location is not available for this device.

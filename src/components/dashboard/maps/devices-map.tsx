@@ -5,10 +5,11 @@ import 'leaflet/dist/leaflet.css';
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import L from 'leaflet';
-import { MapContainer, Marker, TileLayer, useMap } from 'react-leaflet';
+import { MapContainer, Marker, Polyline, TileLayer, useMap } from 'react-leaflet';
 
 import { DASHBOARD_MAP_HEIGHT_PX, MAP_BASE_LAYERS, type MapBaseLayer } from '@/components/dashboard/maps/map-constants';
-import { getDeviceMarkerIcon } from '@/lib/leaflet-colored-markers';
+import { getValidGeoPoints, toLatLngPositions } from '@/lib/device-geo';
+import { getDeviceMarkerIcon, getMarkerColorForDevice } from '@/lib/leaflet-colored-markers';
 import type { Device } from '@/types/device';
 
 const DEFAULT_CENTER: [number, number] = [51.5074, -0.1278];
@@ -35,19 +36,19 @@ function FitMapToDevices({ devices }: { devices: Device[] }): null {
   const map = useMap();
 
   React.useEffect(() => {
-    if (devices.length === 0) {
+    const positions = devices.flatMap((device) => toLatLngPositions(getValidGeoPoints(device.geo)));
+
+    if (positions.length === 0) {
       map.setView(DEFAULT_CENTER, DEFAULT_ZOOM);
       return;
     }
 
-    if (devices.length === 1) {
-      const { lat, lng } = devices[0].geo;
-      map.setView([lat, lng], 13);
+    if (positions.length === 1) {
+      map.setView(positions[0], 13);
       return;
     }
 
-    const bounds = L.latLngBounds(devices.map((device) => [device.geo.lat, device.geo.lng] as [number, number]));
-    map.fitBounds(bounds, { padding: [48, 48] });
+    map.fitBounds(L.latLngBounds(positions), { padding: [48, 48] });
   }, [devices, map]);
 
   return null;
@@ -60,7 +61,20 @@ export function DevicesMap({
   selectedDeviceId,
 }: DevicesMapProps): React.JSX.Element {
   const layer = MAP_BASE_LAYERS[baseLayer];
-  const initialCenter = devices[0] ? ([devices[0].geo.lat, devices[0].geo.lng] as [number, number]) : DEFAULT_CENTER;
+  const firstTrack = devices[0] ? getValidGeoPoints(devices[0].geo) : [];
+  const firstPoint = firstTrack.at(-1);
+  const initialCenter: [number, number] = firstPoint ? [firstPoint.lat, firstPoint.lng] : DEFAULT_CENTER;
+  const orderedDevices = [...devices].sort((left, right) => {
+    if (left.id === selectedDeviceId) {
+      return 1;
+    }
+
+    if (right.id === selectedDeviceId) {
+      return -1;
+    }
+
+    return 0;
+  });
 
   return (
     <Box
@@ -79,23 +93,48 @@ export function DevicesMap({
         <TileLayer attribution={layer.attribution} key={baseLayer} url={layer.url} />
         <MapInvalidateSize />
         <FitMapToDevices devices={devices} />
-        {devices.map((device) => {
+        {orderedDevices.map((device) => {
+          const points = getValidGeoPoints(device.geo);
+          const latest = points.at(-1);
+
+          if (!latest) {
+            return null;
+          }
+
           const isSelected = selectedDeviceId === device.id;
           const dimmed = selectedDeviceId != null && !isSelected;
+          const color = getMarkerColorForDevice(device.id);
+          const positions = toLatLngPositions(points);
 
           return (
-            <Marker
-              eventHandlers={{
-                click: () => {
-                  onDeviceSelect(device);
-                },
-              }}
-              icon={getDeviceMarkerIcon(device.id, isSelected)}
-              key={device.id}
-              opacity={dimmed ? 0.55 : 1}
-              position={[device.geo.lat, device.geo.lng]}
-              zIndexOffset={isSelected ? 1000 : 0}
-            />
+            <React.Fragment key={device.id}>
+              {positions.length > 1 ? (
+                <Polyline
+                  eventHandlers={{
+                    click: () => {
+                      onDeviceSelect(device);
+                    },
+                  }}
+                  pathOptions={{
+                    color,
+                    opacity: dimmed ? 0.3 : 0.9,
+                    weight: isSelected ? 6 : 4,
+                  }}
+                  positions={positions}
+                />
+              ) : null}
+              <Marker
+                eventHandlers={{
+                  click: () => {
+                    onDeviceSelect(device);
+                  },
+                }}
+                icon={getDeviceMarkerIcon(device.id, isSelected)}
+                opacity={dimmed ? 0.55 : 1}
+                position={[latest.lat, latest.lng]}
+                zIndexOffset={isSelected ? 1000 : 0}
+              />
+            </React.Fragment>
           );
         })}
       </MapContainer>

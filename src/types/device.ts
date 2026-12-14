@@ -22,7 +22,7 @@ export interface Device {
   isStolen?: boolean;
   os?: DeviceOs;
   firmwareVersion?: string;
-  geo: DeviceGeo;
+  geo: DeviceGeo[] | null;
   batteryState: DeviceBatteryState;
   createdAt: string;
   updatedAt: string;
