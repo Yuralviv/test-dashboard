@@ -14,6 +14,7 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { XIcon } from '@phosphor-icons/react/dist/ssr/X';
 
+import { DeviceMessagesPanel } from '@/components/dashboard/device/device-messages-panel';
 import { DeviceInfoDetails } from '@/components/dashboard/device/device-info-details';
 import { MAP_BASE_LAYERS, type MapBaseLayer } from '@/components/dashboard/maps/map-constants';
 import { useUser } from '@/hooks/use-user';
@@ -78,6 +79,8 @@ export function DeviceDetailsModal({
       <DialogContent dividers>
         <Stack spacing={3}>
           <DeviceInfoDetails device={device} onDeviceUpdated={onDeviceUpdated} />
+          <Divider />
+          <DeviceMessagesPanel device={device} />
 
           {showLocation ? (
             <>

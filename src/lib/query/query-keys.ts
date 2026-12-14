@@ -2,6 +2,7 @@ export const queryKeys = {
   devices: {
     all: ['devices'] as const,
     list: () => [...queryKeys.devices.all, 'list'] as const,
+    messages: (imei: string) => [...queryKeys.devices.all, 'messages', imei] as const,
   },
   customers: {
     all: ['customers'] as const,
