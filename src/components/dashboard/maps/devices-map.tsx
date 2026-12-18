@@ -5,9 +5,10 @@ import 'leaflet/dist/leaflet.css';
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import L from 'leaflet';
-import { MapContainer, Marker, Polyline, TileLayer, useMap } from 'react-leaflet';
+import { MapContainer, Marker, Polyline, useMap } from 'react-leaflet';
 
-import { DASHBOARD_MAP_HEIGHT_PX, MAP_BASE_LAYERS, type MapBaseLayer } from '@/components/dashboard/maps/map-constants';
+import { MapBasemap } from '@/components/dashboard/maps/map-basemap';
+import { DASHBOARD_MAP_HEIGHT_PX, type MapBaseLayer } from '@/components/dashboard/maps/map-constants';
 import { getValidGeoPoints, toLatLngPositions } from '@/lib/device-geo';
 import { getDeviceMarkerIcon, getMarkerColorForDevice } from '@/lib/leaflet-colored-markers';
 import type { Device } from '@/types/device';
@@ -60,7 +61,6 @@ export function DevicesMap({
   onDeviceSelect,
   selectedDeviceId,
 }: DevicesMapProps): React.JSX.Element {
-  const layer = MAP_BASE_LAYERS[baseLayer];
   const firstTrack = devices[0] ? getValidGeoPoints(devices[0].geo) : [];
   const firstPoint = firstTrack.at(-1);
   const initialCenter: [number, number] = firstPoint ? [firstPoint.lat, firstPoint.lng] : DEFAULT_CENTER;
@@ -90,7 +90,7 @@ export function DevicesMap({
       }}
     >
       <MapContainer center={initialCenter} scrollWheelZoom style={{ height: '100%', width: '100%' }} zoom={DEFAULT_ZOOM}>
-        <TileLayer attribution={layer.attribution} key={baseLayer} url={layer.url} />
+        <MapBasemap baseLayer={baseLayer} key={baseLayer} />
         <MapInvalidateSize />
         <FitMapToDevices devices={devices} />
         {orderedDevices.map((device) => {

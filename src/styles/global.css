@@ -36,3 +36,14 @@ body {
   background: transparent;
   border: none;
 }
+
+.leaflet-gl-layer,
+.leaflet-gl-layer canvas {
+  pointer-events: none;
+}
+
+.leaflet-gl-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+}

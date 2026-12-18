@@ -5,9 +5,10 @@ import 'leaflet/dist/leaflet.css';
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import L from 'leaflet';
-import { MapContainer, Marker, Polyline, TileLayer, useMap } from 'react-leaflet';
+import { MapContainer, Marker, Polyline, useMap } from 'react-leaflet';
 
-import { MAP_BASE_LAYERS, type MapBaseLayer } from '@/components/dashboard/maps/map-constants';
+import { MapBasemap } from '@/components/dashboard/maps/map-basemap';
+import type { MapBaseLayer } from '@/components/dashboard/maps/map-constants';
 import { getLatestGeoPoint, toLatLngPositions } from '@/lib/device-geo';
 import { getDeviceMarkerIcon, getMarkerColorForDevice } from '@/lib/leaflet-colored-markers';
 import type { DeviceGeo } from '@/types/device';
@@ -56,7 +57,6 @@ export function DeviceLocationMap({
   }
 
   const color = getMarkerColorForDevice(deviceId);
-  const layer = MAP_BASE_LAYERS[baseLayer];
 
   return (
     <Box
@@ -71,7 +71,7 @@ export function DeviceLocationMap({
       }}
     >
       <MapContainer center={[latest.lat, latest.lng]} scrollWheelZoom style={{ height: '100%', width: '100%' }} zoom={15}>
-        <TileLayer attribution={layer.attribution} key={baseLayer} url={layer.url} />
+        <MapBasemap baseLayer={baseLayer} key={baseLayer} />
         <FitTrack positions={positions} />
         {positions.length > 1 ? <Polyline pathOptions={{ color, opacity: 0.9, weight: 4 }} positions={positions} /> : null}
         <Marker icon={getDeviceMarkerIcon(deviceId)} position={[latest.lat, latest.lng]} />
